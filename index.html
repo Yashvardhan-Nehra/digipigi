@@ -328,5 +328,6 @@ b.disabled=false;b.textContent='Send message'});
 $('ig').addEventListener('click',()=>{if(!v('f-sell')&&!v('f-more'))return;const t=text();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>tell('Copied. Paste it in the Instagram chat and press send.')).catch(()=>tell('Please type your message in the Instagram chat.'))});
 }
 </script>
+<script src="/motion.js" defer></script>
 </body>
 </html>
