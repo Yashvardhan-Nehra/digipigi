@@ -1,6 +1,30 @@
 /* DigiPigi motion: click burst, button magnet and ripple, scroll reveals, card tilt,
    service accordion pop, hero float, services strip, confetti after the form sends.
    Plain JavaScript, no plugin. Turns itself off for people who ask their phone for reduced motion. */
+/* Phone contact bar: always one tap from a free check or an Instagram chat. Hidden on wider screens
+   and while the contact form is on screen. Runs even with reduced motion. */
+(()=>{
+const s=document.createElement('style');
+s.textContent=`.dp-bar{display:none}
+@media(max-width:760px){
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.dp-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -8px 24px -12px rgba(13,18,38,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dp-bar.dp-off{transform:translateY(110%)}
+.dp-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font:600 15px/1.2 Poppins,system-ui,sans-serif;text-decoration:none;text-align:center;padding:0 10px}
+.dp-bar .dp-b1{background:#4739E8;color:#fff}
+.dp-bar .dp-b2{border:2px solid #4739E8;color:#4739E8;background:#fff}
+.dp-bar a:focus-visible{outline:3px solid #19D0F2;outline-offset:2px}}`;
+document.head.appendChild(s);
+const home=!!document.getElementById('contact');
+const b=document.createElement('nav');b.className='dp-bar';b.setAttribute('aria-label','Contact DigiPigi');
+b.innerHTML=`<a class="dp-b1" href="${home?'#contact':'/#contact'}" data-need="A free Instagram and Google check">Free check</a><a class="dp-b2" href="https://ig.me/m/digipigi.in" target="_blank" rel="noopener">Message us</a>`;
+document.body.appendChild(b);
+const hide=new Set();const upd=()=>b.classList.toggle('dp-off',hide.size>0);
+const watch=el=>{if(!el)return;new IntersectionObserver(([e])=>{e.isIntersecting?hide.add(el):hide.delete(el);upd()}).observe(el)};
+watch(document.getElementById('contact'));watch(document.querySelector('footer'));
+document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select')){hide.add('k');upd()}});
+document.addEventListener('focusout',()=>{hide.delete('k');upd()});
+})();
 (()=>{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const C=['#19D0F2','#0E7CF4','#4739E8','#8A3FF2','#ED37D6'];
